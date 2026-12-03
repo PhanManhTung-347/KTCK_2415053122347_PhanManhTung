@@ -32,6 +32,9 @@ class MainActivity : AppCompatActivity() {
         binding_2347.btnThem.setOnClickListener {
             themVatTu_2347()
         }
+        binding_2347.btnXuLy.setOnClickListener {
+            xuLyKho_2347()
+        }
     }
     private fun chonVatTu_2347(ma:String){
         val vatTu = danhSachVatTu_2347.firstOrNull{it.maVatTu_2347 == ma}?: return
@@ -68,5 +71,10 @@ class MainActivity : AppCompatActivity() {
         vatTuAdapter.notifyItemInserted(danhSachVatTu_2347.lastIndex)
         binding_2347.edtTenVatTu.text.clear()
         binding_2347.edtTonDau.text.clear()
+    }
+    fun xuLyKho_2347(){
+        val soXuLy = binding_2347.edtSoXuLy.text.trim().toString().toIntOrNull()
+        val ghiChu = binding_2347.edtGhiChu.text.trim().toString()
+        val ghiChuHopLe = ghiChu.length in 3..40
     }
 }
