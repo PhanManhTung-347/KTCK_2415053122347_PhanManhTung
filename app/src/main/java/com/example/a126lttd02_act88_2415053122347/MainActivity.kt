@@ -73,8 +73,14 @@ class MainActivity : AppCompatActivity() {
         binding_2347.edtTonDau.text.clear()
     }
     fun xuLyKho_2347(){
-        val soXuLy = binding_2347.edtSoXuLy.text.trim().toString().toIntOrNull()
+        val soXuLy = binding_2347.edtSoXuLy.text.trim().toString().toIntOrNull()?: -1
         val ghiChu = binding_2347.edtGhiChu.text.trim().toString()
         val ghiChuHopLe = ghiChu.length in 3..40
+        binding_2347.edtSoXuLy.error = if (soXuLy >0) null else "So xu ly khong hop le"
+        binding_2347.edtGhiChu.error = if (ghiChuHopLe) null else "Ghi chu khong hop le"
+        if (soXuLy < 0 || !ghiChuHopLe){
+            Toast.makeText(this, "Vui long kiem tra lai du lieu hop le", Toast.LENGTH_SHORT).show()
+            return
+        }
     }
 }
