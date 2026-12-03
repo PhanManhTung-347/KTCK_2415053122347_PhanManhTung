@@ -49,7 +49,7 @@ class MainActivity : AppCompatActivity() {
     }
     private fun themVatTu_2347(){
         val ten = binding_2347.edtTenVatTu.text.toString().chuanHoaTen_2347()
-        val tonDau = binding_2347.edtTonDau.text.toString().trim().toIntOrNull()?: return
+        val tonDau = binding_2347.edtTonDau.text.toString().trim().toIntOrNull()
         val tenHopLe = ten.length in 2..40
         val tonHopLe = tonDau in 1..9 && tonDau != null
         binding_2347.edtTenVatTu.error = if (tenHopLe) null else "Ten phai dai tu 2 den 40 ky tu"
