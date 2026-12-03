@@ -23,7 +23,8 @@ class VatTuAdapter(
             "$ma - ${vatTu.tenVatTu_2347}\n" +
                     "Tồn đầu: ${vatTu.tonDau_2347} - " +
                     "${vatTu.tenVietTat_2347} - ${vatTu.nhomTonDau_2347}"
-        holder.itemView.setOnClickListener { khiChon(ma) }
+        holder.itemView.setOnClickListener { khiChon(ma)
+        }
     }
     override fun getItemCount(): Int = danhSach.size
 }

@@ -14,6 +14,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var  vatTuAdapter: VatTuAdapter
     private val danhSachVatTu_2347 = mutableListOf<VatTu>()
     private var maDangChon_2347: String? = null
+    private var soThuTu_2347 = 1
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -27,6 +28,9 @@ class MainActivity : AppCompatActivity() {
         vatTuAdapter = VatTuAdapter(danhSachVatTu_2347, :: chonVatTu_2347)
         binding_2347.rvVatTu.layoutManager = LinearLayoutManager(this)
         binding_2347.rvVatTu.adapter = vatTuAdapter
+        binding_2347.btnThem.setOnClickListener {
+            themVatTu_2347()
+        }
     }
     private fun chonVatTu_2347(ma:String){
         val vatTu = danhSachVatTu_2347.firstOrNull{it.maVatTu_2347 == ma}?: return
@@ -41,5 +45,19 @@ class MainActivity : AppCompatActivity() {
                         "Ten viet tat: ${vatTu.tenVietTat_2347}\n"+
                         "Nhom: ${vatTu.nhomTonDau_2347}"
             ).setPositiveButton("Dong", null).show()
+    }
+    private fun themVatTu_2347(){
+        val ten = binding_2347.edtTenVatTu.text.toString().chuanHoaTen_2347()
+        val tonDau = binding_2347.edtTonDau.text.toString().trim().toIntOrNull()?: return
+        val vatTu = VatTu(maVatTu_2347 = QuyTacVatTu_2347.taoMaVatTu_2347(soThuTu_2347),
+            tenVatTu_2347 = ten,
+            tonDau_2347 = tonDau,
+            tenVietTat_2347 = ten.vietTatTen_2347()
+        , nhomTonDau_2347 = QuyTacVatTu_2347.phanLoai_2347(tonDau))
+        danhSachVatTu_2347.add(vatTu)
+        soThuTu_2347++
+        vatTuAdapter.notifyItemInserted(danhSachVatTu_2347.lastIndex)
+        binding_2347.edtTenVatTu.text.clear()
+        binding_2347.edtTonDau.text.clear()
     }
 }
