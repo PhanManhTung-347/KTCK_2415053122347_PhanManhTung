@@ -1,6 +1,7 @@
 package com.example.a126lttd02_act88_2415053122347
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -49,6 +50,14 @@ class MainActivity : AppCompatActivity() {
     private fun themVatTu_2347(){
         val ten = binding_2347.edtTenVatTu.text.toString().chuanHoaTen_2347()
         val tonDau = binding_2347.edtTonDau.text.toString().trim().toIntOrNull()?: return
+        val tenHopLe = ten.length in 2..40
+        val tonHopLe = tonDau in 1..9 && tonDau != null
+        binding_2347.edtTenVatTu.error = if (tenHopLe) null else "Ten phai dai tu 2 den 40 ky tu"
+        binding_2347.edtTonDau.error = if (tonHopLe) null else "So luong ton phai tu 1 den 9"
+        if (!tenHopLe || !tonHopLe){
+            Toast.makeText(this, "Vui long kiem tra lai!", Toast.LENGTH_SHORT).show()
+            return
+        }
         val vatTu = VatTu(maVatTu_2347 = QuyTacVatTu_2347.taoMaVatTu_2347(soThuTu_2347),
             tenVatTu_2347 = ten,
             tonDau_2347 = tonDau,
